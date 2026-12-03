@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Vanjiamman & Sri Rathinamoorthi Tractors - Invoice</title>
+<style>
+:root{--navy:#123b82;--blue:#1d5db4;--gold:#efb52c;--green:#168044;--ink:#182235;--muted:#667085;--line:#dce3ed;--bg:#eef2f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:linear-gradient(110deg,#0e3478,#1b65b8);color:white;padding:22px max(4%,calc((100% - 1160px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}
+header h1{font-size:clamp(20px,3vw,30px);margin:0 0 5px}header p{margin:0;color:#e7efff;font-size:14px}.brandmark{font-size:35px}
+.wrap{max-width:1160px;margin:24px auto;padding:0 16px}.toolbar{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}.secondary{background:#e4eaf3;color:#20304a}.green{background:var(--green)}.danger{background:#fee2e2;color:#a11}
+.sheet{background:white;border-radius:14px;box-shadow:0 8px 28px #1d35571a;padding:clamp(16px,3vw,34px)}
+.invoicehead{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start;border-bottom:3px solid var(--gold);padding-bottom:18px}
+.business h2{color:var(--navy);font-size:clamp(20px,2.6vw,27px);margin:0 0 6px}.business .sub{font-weight:700;color:var(--green);letter-spacing:1px}.business p{margin:7px 0 0;color:#4b5563;font-size:13px}
+.invtitle{text-align:right}.invtitle h2{font-size:30px;letter-spacing:2px;color:var(--navy);margin:0 0 10px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}.meta label{margin-top:0}
+.section{margin-top:20px}.section-title{font-size:14px;text-transform:uppercase;letter-spacing:.8px;color:var(--navy);font-weight:800;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{border:1px solid var(--line);border-radius:10px;padding:14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px}.wide{grid-column:1/-1}
+label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:7px 0 4px}
+input,textarea,select{width:100%;border:1px solid #d5dce7;border-radius:6px;padding:9px;font:inherit;color:var(--ink);background:#fff;min-width:0}
+textarea{min-height:48px;resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:var(--navy);color:#fff;padding:10px 7px;text-align:left}td{border-bottom:1px solid var(--line);padding:7px 5px;vertical-align:middle}td input{padding:8px 6px}td.center,th.center{text-align:center}td.right,th.right{text-align:right}
+.service-table{overflow-x:auto}.service-table table{min-width:850px}.service-table input[type=time]{min-width:112px}.service-table .service-name{min-width:160px}.service-table .rate{min-width:105px}.service-table .break{min-width:95px}.service-total{font-weight:800;text-align:right;white-space:nowrap}
+.addline{margin-top:10px}
+
+
+.summary{border:1px solid var(--line);border-radius:10px;padding:14px}
+.sumrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #edf0f5}.sumrow:last-child{border:0}.sumrow strong{white-space:nowrap}
+.sumrow.grand{font-size:21px;color:var(--navy);font-weight:800;border-top:2px solid var(--navy);margin-top:5px;padding-top:13px}
+.inline-input{max-width:140px;text-align:right}.amountwords{background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:11px;margin-top:12px;font-size:13px}
+.footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:end;gap:14px}.computer-note{font-size:13px;color:#4b5563;font-style:italic}.tankbox{border:1px dashed #aebbd0;border-radius:8px;padding:12px;max-width:300px}.tankbox strong{display:block;color:var(--navy);margin-bottom:6px}.small{font-size:11px;color:var(--muted);margin-top:12px}
+@media(max-width:760px){.invoicehead,.two{grid-template-columns:1fr}.invtitle{text-align:left}.meta{max-width:450px}.footer{align-items:flex-start;flex-direction:column}.fields{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}.wrap{margin:0;padding:0;max-width:none}.toolbar,header{display:none!important}.sheet{box-shadow:none;border-radius:0;padding:0}.addline,.remove,.no-print{display:none!important}input,textarea,select{border:0!important;padding:2px!important;background:transparent!important;appearance:none}label{margin-top:3px}.panel,.summary{break-inside:avoid}.service-table{overflow:visible}.service-table table{min-width:0;font-size:10px}.service-table th,.service-table td{padding:4px 3px}.service-table input{font-size:10px;padding:2px;min-width:0!important} }
+</style>
+</head>
+<body>
+<header><div><h1>Sri Vanjiamman & Sri Rathinamoorthi Tractors 🚜</h1><p>Mulanur Kings 👑 · Tractor Rental & Agricultural Services</p></div><div class="brandmark">🚜</div></header>
+<div class="wrap">
+<div class="toolbar">
+<button class="secondary" onclick="newInvoice()">New Invoice</button>
+<button class="green" onclick="addService()">+ Add Service</button>
+<button onclick="savePrintInvoice()">Save / Print Invoice PDF</button>
+</div>
+<main class="sheet">
+<div class="invoicehead">
+<div class="business">
+<h2>Sri Vanjiamman & Sri Rathinamoorthi Tractors</h2><div class="sub">MULANUR KINGS 👑</div>
+<p>Mulanur, Tamil Nadu</p>
+<p>Phone: 9688182004 · 9363494147 · 9655422004</p>
+</div>
+<div class="invtitle"><h2>INVOICE</h2>
+<div class="meta">
+<div><label>Invoice Number</label><input id="invoiceNo" value="SVR-001"></div>
+<div><label>Invoice Date</label><input id="invoiceDate" type="date"></div>
+
+</div></div>
+</div>
+
+<div class="section two">
+<section class="panel">
+<div class="section-title">Customer / Billing Details</div>
+<div class="fields">
+<div class="wide"><label>Customer Name</label><input placeholder="Enter customer name"></div>
+<div class="wide"><label>Customer Address</label><textarea placeholder="Enter complete customer address"></textarea></div>
+<div><label>Customer Phone Number</label><input type="tel" placeholder="Mobile number"></div>
+
+</div>
+</section>
+<section class="panel">
+<div class="section-title">Service / Tractor Details</div>
+<div class="fields">
+<div class="wide"><label>Customer Work Location</label><input placeholder="Village / field / work location"></div>
+<div><label>Tractor Details</label><input placeholder="Tractor model / number"></div>
+<div><label>Driver Name</label><input placeholder="Driver name"></div>
+
+</div>
+</section>
+</div>
+
+<div class="section">
+<div class="section-title">Description of Service</div>
+<div class="service-table">
+<table id="serviceTable">
+<thead><tr>
+<th style="width:45px">S.No.</th><th>Service Description</th><th class="center">Starting Time</th><th class="center">Stopping Time</th><th class="center">Break (Min)</th><th class="center">Working Time</th><th class="right">Rate / Hr (₹)</th><th class="right">Amount (₹)</th><th class="no-print"></th>
+</tr></thead>
+<tbody id="serviceBody"></tbody>
+</table>
+</div>
+<button class="green addline" onclick="addService()">+ Add Service</button>
+<p class="small">Working time = Stopping time − Starting time − Break time. Break is optional; enter 0 if there is no break. Rate is charged per hour, including half-hour calculations.</p>
+</div>
+
+<div class="section">
+<section class="summary">
+<div class="section-title">Invoice Total</div>
+<div class="sumrow"><span>Service Total</span><strong id="serviceTotal">₹0.00</strong></div>
+<div class="sumrow"><label for="discount" style="margin:0">Discount (₹)</label><input class="inline-input" id="discount" type="number" min="0" step=".01" value="0" oninput="calculate()"></div>
+<div class="sumrow grand"><span>Grand Total</span><strong id="grandTotal">₹0.00</strong></div>
+<div class="amountwords"><strong>Amount in Words</strong><p id="amountWords" style="margin:7px 0 0">Rupees Zero Only</p></div>
+</section>
+</div>
+
+
+<div class="footer"><div class="computer-note">This is a computer generated invoice.</div><div class="small">Sri Vanjiamman & Sri Rathinamoorthi Tractors · Mulanur</div></div>
+</main>
+<p class="small">Tap “Save / Print Invoice PDF”. In the print window, choose “Save as PDF” to download the invoice.</p>
+</div>
+<script>
+const fmt=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function duration(start,end){
+ if(!start||!end)return 0;
+ const [sh,sm]=start.split(':').map(Number),[eh,em]=end.split(':').map(Number);
+ let a=sh*60+sm,b=eh*60+em;if(b<a)b+=1440;return b-a;
+}
+function addService(){
+ const tr=document.createElement('tr');
+ tr.innerHTML=`<td class="center sno"></td>
+ <td><input class="service-name" placeholder="Type service (e.g. Rotavator)"></td>
+ <td><input type="time" class="start" value="" onchange="calculate()"></td>
+ <td><input type="time" class="stop" value="" onchange="calculate()"></td>
+ <td><input type="number" class="break" min="0" step="1" value="0" placeholder="0" oninput="calculate()"></td>
+ <td class="center worktime">0 hr 00 min</td>
+ <td><input type="number" class="rate" min="0" step=".01" value="1000" oninput="calculate()"></td>
+ <td class="right service-total">₹0.00</td>
+ <td class="no-print"><button class="danger remove" onclick="this.closest('tr').remove();calculate()">×</button></td>`;
+ document.getElementById('serviceBody').appendChild(tr);calculate();
+}
+function calculate(){
+ let total=0;
+ [...document.querySelectorAll('#serviceBody tr')].forEach((tr,i)=>{
+  tr.querySelector('.sno').textContent=i+1;
+  const mins=Math.max(0,duration(tr.querySelector('.start').value,tr.querySelector('.stop').value)-Math.max(0,Number(tr.querySelector('.break').value)||0));
+  const hours=mins/60,rate=Math.max(0,Number(tr.querySelector('.rate').value)||0),amount=hours*rate;
+  tr.querySelector('.worktime').textContent=Math.floor(mins/60)+' hr '+String(mins%60).padStart(2,'0')+' min';
+  tr.querySelector('.service-total').textContent=fmt(amount);total+=amount;
+ });
+ const discount=Math.max(0,Number(document.getElementById('discount').value)||0);
+ const grand=Math.max(0,total-discount);
+ document.getElementById('serviceTotal').textContent=fmt(total);
+ document.getElementById('grandTotal').textContent=fmt(grand);
+ document.getElementById('amountWords').textContent=numberToWordsIndian(grand);
+}
+function numberToWordsIndian(amount){
+ const n=Math.round((Number(amount)||0)*100)/100;
+ const whole=Math.floor(n), paise=Math.round((n-whole)*100);
+ const ones=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+ const tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+ function underThousand(x){
+  let out='';
+  if(x>=100){out+=ones[Math.floor(x/100)]+' Hundred';x%=100;if(x)out+=' ';}
+  if(x>=20){out+=tens[Math.floor(x/10)];x%=10;if(x)out+=' '+ones[x];}
+  else if(x>0)out+=ones[x];
+  return out;
+ }
+ function words(x){
+  if(x===0)return 'Zero';
+  const parts=[];
+  const units=[[10000000,'Crore'],[100000,'Lakh'],[1000,'Thousand'],[1,'']];
+  for(const [v,label] of units){
+   if(x>=v){const q=Math.floor(x/v);parts.push(underThousand(q)+(label?' '+label:''));x%=v;}
+  }
+  return parts.join(' ');
+ }
+ return 'Rupees '+words(whole)+' Only'+(paise?' and '+underThousand(paise)+' Paise':'');
+}
+function savePrintInvoice(){
+ calculate();
+ window.print();
+}
+function nextInvoiceNumber(){
+ const key='svr_invoice_next_number';
+ let next=Number(localStorage.getItem(key)||'1');
+ if(!Number.isFinite(next)||next<1)next=1;
+ return 'SVR-'+String(next).padStart(3,'0');
+}
+function advanceInvoiceNumber(){
+ const key='svr_invoice_next_number';
+ const current=Number((document.getElementById('invoiceNo').value.match(/\d+/)||['0'])[0]);
+ const next=Math.max(Number(localStorage.getItem(key)||'1'),current+1);
+ localStorage.setItem(key,String(next));
+ document.getElementById('invoiceNo').value='SVR-'+String(next).padStart(3,'0');
+}
+function newInvoice(){
+ if(!confirm('Start a new invoice? Unsaved invoice details will be cleared.'))return;
+ document.querySelectorAll('.sheet input,.sheet textarea').forEach(el=>{
+  if(el.id==='invoiceNo'||el.id==='invoiceDate')return;
+  if(el.classList.contains('rate'))el.value=1000;
+  else if(el.id==='discount')el.value=0;
+  else el.value='';
+ });
+ document.getElementById('serviceBody').innerHTML='';
+ advanceInvoiceNumber();
+ document.getElementById('invoiceDate').value=new Date().toISOString().slice(0,10);
+ addService();calculate();
+}
+document.getElementById('invoiceDate').value=new Date().toISOString().slice(0,10);
+document.getElementById('invoiceNo').value=nextInvoiceNumber();
+addService();calculate();
+</script>
+</body></html>
