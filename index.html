@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vanjiamman Tractors & Transports | Mulanur</title>
+<title>SVR Transports & Field Works | Mulanur</title>
 <style>
 :root{
   --navy:#0340AB;
@@ -20,27 +20,39 @@ body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:
 header{
   background:linear-gradient(115deg,var(--navy-dark),var(--navy));
   color:#fff;
-  padding:24px max(4%,calc((100% - 1080px)/2));
+  padding:24px max(4%,calc((100% - 1120px)/2));
   border-bottom:4px solid var(--gold);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
 }
-header h1{margin:0 0 6px;font-size:clamp(22px,3vw,32px)}
-header p{margin:0;color:#e7efff;font-size:14px}
+header h1{margin:0 0 5px;font-size:clamp(22px,3vw,30px)}
+header p{margin:0;color:#e7efff;font-size:13.5px}
+.total-pill{
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:10px;
+  padding:10px 16px;
+  text-align:right;
+}
+.total-pill span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#dbeafe}
+.total-pill strong{font-size:22px;color:var(--gold)}
+
 .container{
-  max-width:1080px;
+  max-width:1120px;
   width:100%;
-  margin:36px auto;
+  margin:30px auto;
   padding:0 18px;
   flex:1;
 }
-.intro{margin-bottom:24px}
-.intro h2{margin:0 0 6px;font-size:20px;color:var(--navy)}
+.intro{margin-bottom:22px}
+.intro h2{margin:0 0 5px;font-size:20px;color:var(--navy)}
 .intro p{margin:0;color:var(--muted);font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .card{
   background:#fff;
   border:1px solid var(--line);
   border-radius:14px;
-  padding:26px;
+  padding:24px;
   box-shadow:0 8px 24px rgba(3,64,171,.07);
   display:flex;
   flex-direction:column;
@@ -49,80 +61,151 @@ header p{margin:0;color:#e7efff;font-size:14px}
 }
 .card:hover{transform:translateY(-3px);border-color:var(--navy)}
 .icon-box{
-  width:54px;height:54px;border-radius:12px;
+  width:52px;height:52px;border-radius:12px;
   background:#eef4ff;color:var(--navy);
   display:flex;align-items:center;justify-content:center;
-  font-size:28px;margin-bottom:16px;
+  font-size:26px;margin-bottom:14px;
 }
-.card h3{margin:0 0 8px;font-size:22px;color:var(--navy)}
-.card p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.5}
+.card h3{margin:0 0 8px;font-size:21px;color:var(--navy)}
+.card p{margin:0 0 16px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.stat-mini{
+  font-size:12.5px;font-weight:700;color:var(--ink);
+  background:#f6f9fd;border:1px solid var(--line);
+  padding:7px 11px;border-radius:7px;margin-bottom:16px;
+}
 .tag{
-  display:inline-block;font-size:12px;font-weight:700;
+  display:inline-block;font-size:11.5px;font-weight:700;
   padding:4px 10px;border-radius:999px;
-  background:#e8f6ee;color:var(--green);margin-bottom:14px;
+  background:#e8f6ee;color:var(--green);margin-bottom:12px;
 }
-.tag.soon{background:#fff6dc;color:#9a6700}
+.tag.blue{background:#e8f0fe;color:var(--navy)}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   text-decoration:none;background:var(--navy);color:#fff;
-  font-weight:700;padding:12px 18px;border-radius:8px;font-size:14px;
+  font-weight:700;padding:11px 16px;border-radius:8px;font-size:13.5px;
 }
 .btn:hover{background:var(--navy-dark)}
-.btn.secondary{background:#e6ecf5;color:#243552}
+.btn.green{background:var(--green)}
+.btn.green:hover{background:#126937}
+
+.all-inv-box{
+  margin-top:24px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-left:5px solid var(--gold);
+  border-radius:14px;
+  padding:22px 24px;
+  box-shadow:0 8px 24px rgba(3,64,171,.06);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.all-inv-box h3{margin:0 0 5px;font-size:19px;color:var(--navy)}
+.all-inv-box p{margin:0;color:var(--muted);font-size:13.5px}
+
 footer{
-  text-align:center;padding:18px;color:var(--muted);font-size:12px;
+  text-align:center;padding:16px;color:var(--muted);font-size:12px;
   border-top:1px solid var(--line);background:#fff;
 }
-@media(max-width:740px){.cards{grid-template-columns:1fr}}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.total-pill{text-align:left}}
 </style>
 </head>
 <body>
 <header>
   <div>
-    <h1>Vanjiamman Tractors & Transports</h1>
+    <h1>SVR Transports & Field Works</h1>
     <p>Sri Vanjiamman & Sri Rathinamoorthi Tractors · Mulanur, Tamil Nadu</p>
+  </div>
+  <div class="total-pill">
+    <span>Total Invoices Generated</span>
+    <strong id="headerTotalCount">Loading...</strong>
   </div>
 </header>
 
 <main class="container">
   <div class="intro">
     <h2>Select Service Section</h2>
-    <p>Choose Field Work (Tractors) to generate field invoices or Transports for bus, tourist & travels management.</p>
+    <p>Choose SVR Field Works for tractor & implement billing or SVR Transports for bus, tourist & travels invoices.</p>
   </div>
 
   <div class="cards">
-    <!-- Section 1: Field Work / Tractors -->
+    <!-- SVR Field Works -->
     <section class="card">
       <div>
-        <span class="tag">ACTIVE · FIELD WORK</span>
+        <span class="tag">FIELD WORK · TRACTORS</span>
         <div class="icon-box">🚜</div>
-        <h3>Vanjiamman Tractors (Field Work)</h3>
+        <h3>SVR Field Works</h3>
         <p>
           Tractor & implement field work invoice generator with start/stop/break time calculation,
-          manual rates, reduced amount, amount received, balance due, Google Sheet storage, and single-page A4 print.
+          manual rates, reduced amount, amount paid, balance due, Google Sheet storage, and single-page A4 print.
         </p>
+        <div class="stat-mini" id="fieldCountText">Field Work Invoices: Loading...</div>
       </div>
-      <a class="btn" href="field-work.html">Open Field Work Invoice →</a>
+      <a class="btn" href="field-work.html">Open SVR Field Works →</a>
     </section>
 
-    <!-- Section 2: Transports -->
+    <!-- SVR Transports -->
     <section class="card">
       <div>
-        <span class="tag soon">NEXT PHASE · TRANSPORTS</span>
+        <span class="tag blue">TRANSPORTS · BUS, TOURIST & TRAVELS</span>
         <div class="icon-box">🚌</div>
-        <h3>Vanjiamman Transports</h3>
+        <h3>SVR Transports</h3>
         <p>
-          Bus, tourist, and travels customer records, trip billing, advance & balance tracking,
-          and transport invoice generation stored in Google Sheets.
+          Bus, tourist, and travels customer details storage, trip / route / KM / day billing,
+          reduced amount, advance/paid amount, balance due, Google Sheet storage, and single-page A4 print.
         </p>
+        <div class="stat-mini" id="transportCountText">Transport Invoices: Loading...</div>
       </div>
-      <a class="btn secondary" href="transports.html">Open Transports Section →</a>
+      <a class="btn green" href="transports.html">Open SVR Transports →</a>
     </section>
   </div>
+
+  <!-- View All Invoices Section -->
+  <section class="all-inv-box">
+    <div>
+      <h3>View All Invoices of SVR Transports</h3>
+      <p>
+        Browse all saved invoices separated into <strong>SVR Field Works</strong> and <strong>SVR Transports</strong> sections, search records, and view/print any invoice.
+      </p>
+    </div>
+    <a class="btn" href="invoices.html">View All Invoices →</a>
+  </section>
 </main>
 
 <footer>
   Sri Vanjiamman & Sri Rathinamoorthi Tractors · Mulanur · Phone: 9688182004 · 9363494147 · 9655422004
 </footer>
+
+<script>
+const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwHvbrP4aVBteL3RdHZZrnSv__QeYtK-4ubmLZorVfQekjN96dRPjjqgUVzt46OH3SiaA/exec";
+
+async function loadInvoiceCounts() {
+  try {
+    const res = await fetch(GOOGLE_SHEET_API_URL + "?t=" + Date.now());
+    const data = await res.json();
+    if (data && data.status === "success") {
+      const fCount = Number(data.totalFieldCount || 0);
+      const tCount = Number(data.totalTransportCount || 0);
+      const allCount = Number(data.totalAllCount || (fCount + tCount));
+
+      document.getElementById("headerTotalCount").textContent = allCount;
+      document.getElementById("fieldCountText").textContent = "SVR Field Works Invoices: " + fCount;
+      document.getElementById("transportCountText").textContent = "SVR Transports Invoices: " + tCount;
+
+      if (Number(data.nextSerialNumber) > 0) {
+        localStorage.setItem("svr_global_next_no", String(data.nextSerialNumber));
+      }
+    }
+  } catch (e) {
+    document.getElementById("headerTotalCount").textContent = "0";
+    document.getElementById("fieldCountText").textContent = "SVR Field Works Invoices: Offline / Check Sheet";
+    document.getElementById("transportCountText").textContent = "SVR Transports Invoices: Offline / Check Sheet";
+  }
+}
+
+loadInvoiceCounts();
+</script>
 </body>
 </html>
