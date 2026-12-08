@@ -61,7 +61,9 @@ button{
   cursor:pointer;background:var(--navy);color:#fff;font-size:13px;
 }
 button:hover{opacity:.95}
+button:disabled{opacity:.6;cursor:not-allowed}
 button.green{background:var(--green)}
+button.gold{background:#d97706;color:#fff}
 button.secondary{background:#e2e8f2;color:#1e2f4d}
 
 .section-card{
@@ -80,13 +82,15 @@ button.secondary{background:#e2e8f2;color:#1e2f4d}
 .badge.green{background:#e8f6ee;color:var(--green)}
 
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
 th{background:var(--navy);color:#fff;padding:10px 8px;text-align:left;font-size:12px}
 td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:middle}
 tr:hover td{background:#f8fbff}
 .right{text-align:right}
 .center{text-align:center}
-.view-btn{padding:6px 11px;font-size:12px;border-radius:6px}
+.action-group{display:inline-flex;gap:6px;justify-content:center}
+.view-btn,.edit-btn{padding:6px 10px;font-size:12px;border-radius:6px}
+.edit-btn{background:#d97706;color:#fff}
 .empty{text-align:center;padding:24px;color:var(--muted);font-size:13.5px}
 
 /* Modal */
@@ -96,8 +100,8 @@ tr:hover td{background:#f8fbff}
 }
 .modal-backdrop.open{display:flex}
 .modal{
-  background:#fff;border-radius:14px;max-width:680px;width:100%;
-  padding:24px;box-shadow:0 20px 44px rgba(0,0,0,.25);max-height:88vh;overflow-y:auto;
+  background:#fff;border-radius:14px;max-width:720px;width:100%;
+  padding:24px;box-shadow:0 20px 44px rgba(0,0,0,.25);max-height:90vh;overflow-y:auto;
 }
 .modal-top{
   display:flex;justify-content:space-between;align-items:center;
@@ -106,7 +110,13 @@ tr:hover td{background:#f8fbff}
 .modal-top h3{margin:0;color:var(--navy);font-size:19px}
 .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:13px}
 .detail-item{border-bottom:1px solid #edf2f7;padding:6px 0}
-.detail-item strong{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+.detail-item strong{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.edit-field label{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.edit-field input,.edit-field select{
+  width:100%;border:1px solid #cbd5e1;border-radius:6px;
+  padding:8px 9px;font-size:13px;color:var(--ink);background:#fff;
+}
+.edit-field input[readonly]{background:#f1f5f9;font-weight:700;color:var(--navy)}
 .modal-actions{margin-top:18px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 
 @media(max-width:900px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
@@ -180,7 +190,7 @@ tr:hover td{background:#f8fbff}
             <th class="right">Net Total</th>
             <th class="right">Paid</th>
             <th class="right">Balance Due</th>
-            <th class="center">Details</th>
+            <th class="center">Actions</th>
           </tr>
         </thead>
         <tbody id="fieldBody">
@@ -208,7 +218,7 @@ tr:hover td{background:#f8fbff}
             <th class="right">Net Total</th>
             <th class="right">Paid</th>
             <th class="right">Balance Due</th>
-            <th class="center">Details</th>
+            <th class="center">Actions</th>
           </tr>
         </thead>
         <tbody id="transportBody">
@@ -219,8 +229,8 @@ tr:hover td{background:#f8fbff}
   </section>
 </div>
 
-<!-- Invoice Detail Modal -->
-<div class="modal-backdrop" id="detailModal" onclick="if(event.target===this)closeModal()">
+<!-- View Detail Modal -->
+<div class="modal-backdrop" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')">
   <div class="modal">
     <div class="modal-top">
       <h3 id="modalTitle">Invoice Details</h3>
@@ -228,8 +238,24 @@ tr:hover td{background:#f8fbff}
     </div>
     <div class="detail-grid" id="modalContent"></div>
     <div class="modal-actions">
+      <button class="gold" id="modalSwitchEditBtn">Edit Invoice</button>
       <button class="green" onclick="window.print()">Print / Save PDF</button>
-      <button class="secondary" onclick="closeModal()">Close</button>
+      <button class="secondary" onclick="closeModal('detailModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-backdrop" id="editModal" onclick="if(event.target===this)closeModal('editModal')">
+  <div class="modal">
+    <div class="modal-top">
+      <h3 id="editModalTitle">Edit Invoice</h3>
+      <span class="badge" id="editSectionBadge">Section</span>
+    </div>
+    <div class="detail-grid" id="editFormGrid"></div>
+    <div class="modal-actions">
+      <button class="green" id="saveEditBtn" onclick="saveEditedInvoice()">Save Changes to Sheet</button>
+      <button class="secondary" onclick="closeModal('editModal')">Cancel</button>
     </div>
   </div>
 </div>
@@ -238,6 +264,7 @@ tr:hover td{background:#f8fbff}
 const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwHvbrP4aVBteL3RdHZZrnSv__QeYtK-4ubmLZorVfQekjN96dRPjjqgUVzt46OH3SiaA/exec";
 
 let invoiceData = { field: [], transports: [] };
+let activeEdit = { type: null, invoiceNo: null };
 
 const fmt = n => '₹' + (Number(n) || 0).toLocaleString('en-IN', {
   minimumFractionDigits: 2,
@@ -310,7 +337,12 @@ function renderAll() {
         <td class="right">${fmt(row.Net_Total)}</td>
         <td class="right">${fmt(row.Paid_Amount)}</td>
         <td class="right"><strong>${fmt(row.Balance_Due)}</strong></td>
-        <td class="center"><button class="view-btn" onclick="openModal('field', ${idx})">View</button></td>
+        <td class="center">
+          <div class="action-group">
+            <button class="view-btn" onclick="openModal('field', ${idx})">View</button>
+            <button class="edit-btn" onclick="openEditModal('field', ${idx})">Edit</button>
+          </div>
+        </td>
       </tr>
     `).join("");
   }
@@ -329,18 +361,27 @@ function renderAll() {
         <td class="right">${fmt(row.Net_Total)}</td>
         <td class="right">${fmt(row.Paid_Amount)}</td>
         <td class="right"><strong>${fmt(row.Balance_Due)}</strong></td>
-        <td class="center"><button class="view-btn" onclick="openModal('transports', ${idx})">View</button></td>
+        <td class="center">
+          <div class="action-group">
+            <button class="view-btn" onclick="openModal('transports', ${idx})">View</button>
+            <button class="edit-btn" onclick="openEditModal('transports', ${idx})">Edit</button>
+          </div>
+        </td>
       </tr>
     `).join("");
   }
 }
 
-function openModal(type, index) {
+function getFilteredRow(type, index) {
   const q = document.getElementById("searchInput").value.trim().toLowerCase();
   const list = type === "field"
     ? invoiceData.field.filter(r => matchesQuery(r, q))
     : invoiceData.transports.filter(r => matchesQuery(r, q));
-  const row = list[index];
+  return list[index];
+}
+
+function openModal(type, index) {
+  const row = getFilteredRow(type, index);
   if (!row) return;
 
   document.getElementById("modalTitle").textContent = "Invoice " + (row.Invoice_No || "");
@@ -350,15 +391,106 @@ function openModal(type, index) {
   document.getElementById("modalContent").innerHTML = entries.map(([k, v]) => `
     <div class="detail-item">
       <strong>${k.replace(/_/g, " ")}</strong>
-      <span>${v !== "" && v != null ? v : "-"}</span>
+      <span>${v !== "" && v != null ? (k.includes("Date") ? formatDate(v) : v) : "-"}</span>
     </div>
   `).join("");
+
+  document.getElementById("modalSwitchEditBtn").onclick = () => {
+    closeModal("detailModal");
+    openEditModal(type, index);
+  };
 
   document.getElementById("detailModal").classList.add("open");
 }
 
-function closeModal() {
-  document.getElementById("detailModal").classList.remove("open");
+function recalcEditAmounts() {
+  const totalEl = document.getElementById("edit_Total_Amount");
+  const redEl = document.getElementById("edit_Reduced_Amount");
+  const netEl = document.getElementById("edit_Net_Total");
+  const paidEl = document.getElementById("edit_Paid_Amount");
+  const balEl = document.getElementById("edit_Balance_Due");
+  if (!totalEl || !netEl || !balEl) return;
+
+  const total = Math.max(0, Number(totalEl.value) || 0);
+  const reduced = Math.max(0, Number(redEl?.value) || 0);
+  const net = Math.max(0, total - reduced);
+  const paid = Math.max(0, Number(paidEl?.value) || 0);
+  const bal = Math.max(0, net - paid);
+
+  netEl.value = net.toFixed(2);
+  balEl.value = bal.toFixed(2);
+}
+
+function openEditModal(type, index) {
+  const row = getFilteredRow(type, index);
+  if (!row) return;
+
+  activeEdit = { type, invoiceNo: row.Invoice_No };
+  document.getElementById("editModalTitle").textContent = "Edit Invoice " + (row.Invoice_No || "");
+  document.getElementById("editSectionBadge").textContent = type === "field" ? "SVR Field Works" : "SVR Transports";
+
+  const numericKeys = ["Days_Or_Km", "Rate_Amount", "Total_Amount", "Reduced_Amount", "Net_Total", "Paid_Amount", "Balance_Due"];
+  const readonlyKeys = ["Invoice_No", "Net_Total", "Balance_Due"];
+
+  const entries = Object.entries(row).filter(([k]) => k !== "Timestamp");
+  document.getElementById("editFormGrid").innerHTML = entries.map(([k, v]) => {
+    const isDate = k.includes("Date");
+    const isNum = numericKeys.includes(k);
+    const isReadonly = readonlyKeys.includes(k);
+    const inputType = isDate ? "date" : (isNum ? "number" : "text");
+    const val = isDate ? formatDate(v) : (v !== "" && v != null ? v : "");
+    const stepAttr = isNum ? 'step="0.01"' : '';
+    const readonlyAttr = isReadonly ? 'readonly' : '';
+    const oninputAttr = ["Total_Amount", "Reduced_Amount", "Paid_Amount"].includes(k) ? 'oninput="recalcEditAmounts()"' : '';
+
+    return `
+      <div class="edit-field">
+        <label for="edit_${k}">${k.replace(/_/g, " ")}</label>
+        <input id="edit_${k}" data-key="${k}" type="${inputType}" value="${String(val).replace(/"/g, "&quot;")}" ${stepAttr} ${readonlyAttr} ${oninputAttr}>
+      </div>
+    `;
+  }).join("");
+
+  recalcEditAmounts();
+  document.getElementById("editModal").classList.add("open");
+}
+
+async function saveEditedInvoice() {
+  const btn = document.getElementById("saveEditBtn");
+  const record = {};
+  document.querySelectorAll("#editFormGrid input").forEach(inp => {
+    const key = inp.dataset.key;
+    record[key] = inp.type === "number" ? (Number(inp.value) || 0) : inp.value.trim();
+  });
+
+  btn.disabled = true;
+  btn.textContent = "Saving...";
+
+  try {
+    await fetch(GOOGLE_SHEET_API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "update",
+        section: activeEdit.type === "transports" ? "Transports" : "Field_Work",
+        invoiceNo: activeEdit.invoiceNo,
+        record
+      })
+    });
+
+    closeModal("editModal");
+    setTimeout(loadInvoices, 800);
+  } catch (err) {
+    alert("Failed to update invoice. Please check your internet connection.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Save Changes to Sheet";
+  }
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
 }
 
 loadInvoices();
