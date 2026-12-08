@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View All Invoices - SVR Field Works & SVR Transports</title>
+<style>
+:root{
+  --navy:#0340AB;
+  --navy-dark:#022b75;
+  --gold:#efb52c;
+  --green:#168044;
+  --ink:#182235;
+  --muted:#5c687d;
+  --line:#dce3ed;
+  --bg:#f1f5fa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{
+  background:linear-gradient(115deg,var(--navy-dark),var(--navy));
+  color:#fff;
+  padding:18px max(4%,calc((100% - 1220px)/2));
+  border-bottom:4px solid var(--gold);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+header h1{margin:0;font-size:clamp(19px,2.5vw,24px)}
+header p{margin:3px 0 0;font-size:12.5px;color:#dbeafe}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
+header a{
+  color:#fff;text-decoration:none;font-size:13px;font-weight:700;
+  background:rgba(255,255,255,.15);padding:8px 12px;border-radius:7px;
+}
+header a:hover{background:rgba(255,255,255,.25)}
+
+.wrap{max-width:1220px;margin:22px auto;padding:0 16px}
+
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;
+}
+.stat-card{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:16px;box-shadow:0 6px 20px rgba(3,64,171,.05);
+}
+.stat-card span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.stat-card strong{display:block;margin-top:6px;font-size:22px;color:var(--navy)}
+.stat-card.green strong{color:var(--green)}
+.stat-card.gold{border-left:4px solid var(--gold)}
+
+.controls{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin-bottom:20px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.controls input{
+  flex:1;min-width:230px;border:1px solid #cbd5e1;border-radius:8px;
+  padding:10px 12px;font-size:13.5px;color:var(--ink);
+}
+button{
+  border:0;border-radius:8px;padding:10px 14px;font-weight:700;
+  cursor:pointer;background:var(--navy);color:#fff;font-size:13px;
+}
+button:hover{opacity:.95}
+button.green{background:var(--green)}
+button.secondary{background:#e2e8f2;color:#1e2f4d}
+
+.section-card{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:20px;margin-bottom:22px;box-shadow:0 8px 24px rgba(3,64,171,.06);
+}
+.section-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:14px;
+}
+.section-head h2{margin:0;font-size:18px;color:var(--navy)}
+.badge{
+  background:#eef4ff;color:var(--navy);font-weight:800;
+  font-size:12.5px;padding:5px 12px;border-radius:999px;
+}
+.badge.green{background:#e8f6ee;color:var(--green)}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
+th{background:var(--navy);color:#fff;padding:10px 8px;text-align:left;font-size:12px}
+td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:middle}
+tr:hover td{background:#f8fbff}
+.right{text-align:right}
+.center{text-align:center}
+.view-btn{padding:6px 11px;font-size:12px;border-radius:6px}
+.empty{text-align:center;padding:24px;color:var(--muted);font-size:13.5px}
+
+/* Modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(15,23,42,.55);
+  display:none;align-items:center;justify-content:center;padding:16px;z-index:60;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  background:#fff;border-radius:14px;max-width:680px;width:100%;
+  padding:24px;box-shadow:0 20px 44px rgba(0,0,0,.25);max-height:88vh;overflow-y:auto;
+}
+.modal-top{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:14px;
+}
+.modal-top h3{margin:0;color:var(--navy);font-size:19px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:13px}
+.detail-item{border-bottom:1px solid #edf2f7;padding:6px 0}
+.detail-item strong{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+.modal-actions{margin-top:18px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+
+@media(max-width:900px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.stats-grid,.detail-grid{grid-template-columns:1fr}}
+
+@media print{
+  body{background:#fff}
+  header,.wrap,.modal-actions{display:none!important}
+  .modal-backdrop{position:static;background:none;display:block!important;padding:0}
+  .modal{box-shadow:none;max-width:none;max-height:none;padding:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>View All Invoices — SVR Field Works & SVR Transports</h1>
+    <p>Sri Vanjiamman & Sri Rathinamoorthi Tractors · Mulanur</p>
+  </div>
+  <div class="nav-links">
+    <a href="index.html">← Home</a>
+    <a href="field-work.html">+ Field Work</a>
+    <a href="transports.html">+ Transports</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- Summary Cards -->
+  <div class="stats-grid">
+    <div class="stat-card gold">
+      <span>Total Invoices</span>
+      <strong id="statTotalCount">0</strong>
+    </div>
+    <div class="stat-card">
+      <span>SVR Field Works</span>
+      <strong id="statFieldCount">0</strong>
+    </div>
+    <div class="stat-card green">
+      <span>SVR Transports</span>
+      <strong id="statTransportCount">0</strong>
+    </div>
+    <div class="stat-card">
+      <span>Total Balance Due</span>
+      <strong id="statBalanceDue">₹0.00</strong>
+    </div>
+  </div>
+
+  <!-- Search & Refresh -->
+  <div class="controls">
+    <input id="searchInput" type="text" placeholder="Search by Invoice No (SVR-001), Customer Name, Village/Place, Tractor or Route..." oninput="renderAll()">
+    <button class="green" onclick="loadInvoices()">↻ Refresh Sheet</button>
+    <button class="secondary" onclick="clearSearch()">Clear Search</button>
+  </div>
+
+  <!-- Section 1: SVR Field Works -->
+  <section class="section-card">
+    <div class="section-head">
+      <h2>🚜 SVR Field Works Invoices</h2>
+      <span class="badge" id="fieldBadge">0 Invoices</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Invoice No</th>
+            <th>Date</th>
+            <th>Customer Name</th>
+            <th>Village / Place</th>
+            <th>Tractor & Driver</th>
+            <th class="right">Net Total</th>
+            <th class="right">Paid</th>
+            <th class="right">Balance Due</th>
+            <th class="center">Details</th>
+          </tr>
+        </thead>
+        <tbody id="fieldBody">
+          <tr><td colspan="9" class="empty">Loading SVR Field Works invoices...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 2: SVR Transports -->
+  <section class="section-card">
+    <div class="section-head">
+      <h2>🚌 SVR Transports Invoices (Bus, Tourist & Travels)</h2>
+      <span class="badge green" id="transportBadge">0 Invoices</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Invoice No</th>
+            <th>Date</th>
+            <th>Customer Name</th>
+            <th>Category & Vehicle</th>
+            <th>Route / Trip</th>
+            <th class="right">Net Total</th>
+            <th class="right">Paid</th>
+            <th class="right">Balance Due</th>
+            <th class="center">Details</th>
+          </tr>
+        </thead>
+        <tbody id="transportBody">
+          <tr><td colspan="9" class="empty">Loading SVR Transports invoices...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- Invoice Detail Modal -->
+<div class="modal-backdrop" id="detailModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-top">
+      <h3 id="modalTitle">Invoice Details</h3>
+      <span class="badge" id="modalSectionBadge">Section</span>
+    </div>
+    <div class="detail-grid" id="modalContent"></div>
+    <div class="modal-actions">
+      <button class="green" onclick="window.print()">Print / Save PDF</button>
+      <button class="secondary" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwHvbrP4aVBteL3RdHZZrnSv__QeYtK-4ubmLZorVfQekjN96dRPjjqgUVzt46OH3SiaA/exec";
+
+let invoiceData = { field: [], transports: [] };
+
+const fmt = n => '₹' + (Number(n) || 0).toLocaleString('en-IN', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
+function formatDate(val) {
+  if (!val) return '-';
+  const str = String(val);
+  return str.length >= 10 ? str.slice(0, 10) : str;
+}
+
+function clearSearch() {
+  document.getElementById("searchInput").value = "";
+  renderAll();
+}
+
+async function loadInvoices() {
+  document.getElementById("fieldBody").innerHTML = '<tr><td colspan="9" class="empty">Loading invoices...</td></tr>';
+  document.getElementById("transportBody").innerHTML = '<tr><td colspan="9" class="empty">Loading invoices...</td></tr>';
+
+  try {
+    const res = await fetch(GOOGLE_SHEET_API_URL + "?t=" + Date.now());
+    const data = await res.json();
+    if (data && data.status === "success") {
+      invoiceData.field = Array.isArray(data.fieldInvoices) ? data.fieldInvoices : [];
+      invoiceData.transports = Array.isArray(data.transportInvoices) ? data.transportInvoices : [];
+      renderAll();
+    } else {
+      throw new Error("Invalid response");
+    }
+  } catch (err) {
+    document.getElementById("fieldBody").innerHTML = '<tr><td colspan="9" class="empty">Unable to load invoices. Please check Google Sheet / Apps Script deployment.</td></tr>';
+    document.getElementById("transportBody").innerHTML = '<tr><td colspan="9" class="empty">Unable to load invoices. Please check Google Sheet / Apps Script deployment.</td></tr>';
+  }
+}
+
+function matchesQuery(row, q) {
+  if (!q) return true;
+  return Object.values(row).some(v => String(v ?? "").toLowerCase().includes(q));
+}
+
+function renderAll() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const fRows = invoiceData.field.filter(r => matchesQuery(r, q));
+  const tRows = invoiceData.transports.filter(r => matchesQuery(r, q));
+
+  const fieldBal = fRows.reduce((s, r) => s + (Number(r.Balance_Due) || 0), 0);
+  const transBal = tRows.reduce((s, r) => s + (Number(r.Balance_Due) || 0), 0);
+
+  document.getElementById("statTotalCount").textContent = fRows.length + tRows.length;
+  document.getElementById("statFieldCount").textContent = fRows.length;
+  document.getElementById("statTransportCount").textContent = tRows.length;
+  document.getElementById("statBalanceDue").textContent = fmt(fieldBal + transBal);
+
+  document.getElementById("fieldBadge").textContent = fRows.length + " Invoices";
+  document.getElementById("transportBadge").textContent = tRows.length + " Invoices";
+
+  const fBody = document.getElementById("fieldBody");
+  if (!fRows.length) {
+    fBody.innerHTML = '<tr><td colspan="9" class="empty">No SVR Field Works invoices found.</td></tr>';
+  } else {
+    fBody.innerHTML = fRows.map((row, idx) => `
+      <tr>
+        <td><strong>${row.Invoice_No || '-'}</strong></td>
+        <td>${formatDate(row.Invoice_Date)}</td>
+        <td>${row.Customer_Name || '-'}</td>
+        <td>${row.Village_Place || '-'}</td>
+        <td>${row.Tractor_Name || '-'} · ${row.Driver_Details || '-'}</td>
+        <td class="right">${fmt(row.Net_Total)}</td>
+        <td class="right">${fmt(row.Paid_Amount)}</td>
+        <td class="right"><strong>${fmt(row.Balance_Due)}</strong></td>
+        <td class="center"><button class="view-btn" onclick="openModal('field', ${idx})">View</button></td>
+      </tr>
+    `).join("");
+  }
+
+  const tBody = document.getElementById("transportBody");
+  if (!tRows.length) {
+    tBody.innerHTML = '<tr><td colspan="9" class="empty">No SVR Transports invoices found.</td></tr>';
+  } else {
+    tBody.innerHTML = tRows.map((row, idx) => `
+      <tr>
+        <td><strong>${row.Invoice_No || '-'}</strong></td>
+        <td>${formatDate(row.Invoice_Date)}</td>
+        <td>${row.Customer_Name || '-'}</td>
+        <td>${row.Vehicle_Type || '-'} (${row.Vehicle_No || '-'})</td>
+        <td>${row.Route_Details || '-'}</td>
+        <td class="right">${fmt(row.Net_Total)}</td>
+        <td class="right">${fmt(row.Paid_Amount)}</td>
+        <td class="right"><strong>${fmt(row.Balance_Due)}</strong></td>
+        <td class="center"><button class="view-btn" onclick="openModal('transports', ${idx})">View</button></td>
+      </tr>
+    `).join("");
+  }
+}
+
+function openModal(type, index) {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const list = type === "field"
+    ? invoiceData.field.filter(r => matchesQuery(r, q))
+    : invoiceData.transports.filter(r => matchesQuery(r, q));
+  const row = list[index];
+  if (!row) return;
+
+  document.getElementById("modalTitle").textContent = "Invoice " + (row.Invoice_No || "");
+  document.getElementById("modalSectionBadge").textContent = type === "field" ? "SVR Field Works" : "SVR Transports";
+
+  const entries = Object.entries(row).filter(([k]) => k !== "Timestamp");
+  document.getElementById("modalContent").innerHTML = entries.map(([k, v]) => `
+    <div class="detail-item">
+      <strong>${k.replace(/_/g, " ")}</strong>
+      <span>${v !== "" && v != null ? v : "-"}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("detailModal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("detailModal").classList.remove("open");
+}
+
+loadInvoices();
+</script>
+</body>
+</html>
