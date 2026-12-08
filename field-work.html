@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Field Work Invoice - Sri Vanjiamman & Sri Rathinamoorthi Tractors</title>
+<title>SVR Field Works Invoice - Sri Vanjiamman & Sri Rathinamoorthi Tractors</title>
 <style>
 :root{
   --navy:#0340AB;
@@ -24,6 +24,7 @@ body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:
   display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
 }
 .top-banner h1{margin:0;font-size:20px}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
 .top-banner a{color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.15);padding:8px 12px;border-radius:6px}
 .wrap{max-width:1140px;margin:20px auto;padding:0 14px}
 .toolbar{
@@ -127,58 +128,29 @@ td.right,th.right{text-align:right}
   .invtitle{text-align:left}
 }
 
-/* SINGLE PAGE A4 PRINT RULES - NO OVERLAP */
-@page{
-  size:A4 portrait;
-  margin:7mm;
-}
+@page{size:A4 portrait;margin:7mm}
 @media print{
   html,body{
-    width:210mm;
-    height:297mm;
-    background:#fff !important;
-    margin:0 !important;
-    padding:0 !important;
-    font-size:10px !important;
+    width:210mm;height:297mm;background:#fff !important;
+    margin:0 !important;padding:0 !important;font-size:10px !important;
   }
   .top-banner,.toolbar,.addline,.remove,.no-print{display:none !important}
-  .wrap{
-    max-width:none !important;
-    width:100% !important;
-    margin:0 !important;
-    padding:0 !important;
-  }
-  .sheet{
-    box-shadow:none !important;
-    border:none !important;
-    border-radius:0 !important;
-    padding:0 !important;
-    page-break-inside:avoid;
-    break-inside:avoid;
-  }
+  .wrap{max-width:none !important;width:100% !important;margin:0 !important;padding:0 !important}
+  .sheet{box-shadow:none !important;border:none !important;border-radius:0 !important;padding:0 !important;break-inside:avoid}
   .invoicehead{gap:10px !important;padding-bottom:8px !important;border-bottom-width:2px !important}
   .business h2{font-size:16px !important;margin-bottom:2px !important}
   .business .sub{font-size:10px !important;margin-bottom:2px !important}
   .business p{font-size:10px !important;margin-top:2px !important}
   .invtitle h2{font-size:18px !important;margin-bottom:4px !important}
   .meta{gap:6px !important}
-
   .section{margin-top:8px !important}
   .section-title{font-size:10px !important;padding-bottom:3px !important;margin-bottom:6px !important}
   .two{grid-template-columns:1fr 1fr !important;gap:8px !important}
   .panel{padding:7px 9px !important;border-radius:5px !important;break-inside:avoid}
   .fields{gap:4px 8px !important}
   label{font-size:9px !important;margin:1px 0 1px !important}
-  input,textarea,select{
-    border:0 !important;
-    padding:1px 2px !important;
-    font-size:10px !important;
-    background:transparent !important;
-    appearance:none !important;
-    min-height:0 !important;
-  }
+  input,textarea,select{border:0 !important;padding:1px 2px !important;font-size:10px !important;background:transparent !important;appearance:none !important;min-height:0 !important}
   textarea{min-height:24px !important;resize:none !important}
-
   .service-table{overflow:visible !important}
   .service-table table{min-width:0 !important;width:100% !important;font-size:9.5px !important}
   th{padding:4px 4px !important;font-size:9px !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -187,7 +159,6 @@ td.right,th.right{text-align:right}
   .service-table input[type=time]{min-width:0 !important;width:62px !important}
   .service-table .service-name{min-width:0 !important;width:100% !important}
   .service-table .rate,.service-table .break{min-width:0 !important;width:55px !important}
-
   .bottom-grid{grid-template-columns:1.1fr 1fr !important;gap:8px !important;margin-top:8px !important}
   .notes-box,.summary{padding:7px 9px !important;border-radius:5px !important;break-inside:avoid}
   .notes-box p,.amountwords{font-size:9px !important;padding:5px 7px !important;margin-top:4px !important}
@@ -195,7 +166,6 @@ td.right,th.right{text-align:right}
   .sumrow.net{font-size:11.5px !important;padding-top:4px !important}
   .sumrow.balance{font-size:12.5px !important;padding-top:4px !important}
   .inline-input{max-width:90px !important;font-size:10px !important}
-
   .footer{margin-top:8px !important;padding-top:6px !important;break-inside:avoid}
   .computer-note,.small{font-size:9px !important;margin-top:2px !important}
 }
@@ -204,17 +174,19 @@ td.right,th.right{text-align:right}
 <body>
 
 <div class="top-banner">
-  <div>
-    <h1>Vanjiamman Tractors — Field Work Invoice</h1>
+  <div><h1>SVR Field Works — Tractor Invoice</h1></div>
+  <div class="nav-links">
+    <a href="index.html">← Home</a>
+    <a href="transports.html">SVR Transports</a>
+    <a href="invoices.html">View All Invoices</a>
   </div>
-  <a href="index.html">← Back to Main Menu</a>
 </div>
 
 <div class="wrap">
   <div class="toolbar">
     <div class="status-badge" id="syncStatus">Google Sheet: Connected</div>
     <div class="toolbar-btns">
-      <button class="secondary" onclick="newInvoice()">New Invoice</button>
+      <button class="secondary" onclick="clearFormForNext()">Clear Form</button>
       <button class="green" onclick="addService()">+ Add Service</button>
       <button id="savePrintBtn" onclick="saveAndPrint(true)">Save to Sheet & Print A4</button>
       <button class="secondary" onclick="saveAndPrint(false)">Save to Sheet Only</button>
@@ -222,11 +194,10 @@ td.right,th.right{text-align:right}
   </div>
 
   <main class="sheet">
-    <!-- HEADER -->
     <div class="invoicehead">
       <div class="business">
         <h2>Sri Vanjiamman & Sri Rathinamoorthi Tractors</h2>
-        <div class="sub">SRI RATHINAMOORTHI TRACTORS · FIELD WORK</div>
+        <div class="sub">SVR FIELD WORKS · TRACTORS & IMPLEMENTS</div>
         <p>Mulanur, Tamil Nadu</p>
         <p>Phone: 9688182004 · 9363494147 · 9655422004</p>
       </div>
@@ -245,7 +216,6 @@ td.right,th.right{text-align:right}
       </div>
     </div>
 
-    <!-- CUSTOMER & FIELD WORK DETAILS -->
     <div class="section two">
       <section class="panel">
         <div class="section-title">Customer Details</div>
@@ -284,7 +254,6 @@ td.right,th.right{text-align:right}
       </section>
     </div>
 
-    <!-- DESCRIPTION OF SERVICE -->
     <div class="section">
       <div class="section-title">Description of Service (Field Work)</div>
       <div class="service-table">
@@ -308,7 +277,6 @@ td.right,th.right{text-align:right}
       <button class="green addline" onclick="addService()">+ Add Service / Tractor Work</button>
     </div>
 
-    <!-- SUMMARY & NOTES -->
     <div class="section bottom-grid">
       <section class="notes-box">
         <div class="section-title">Calculation & Billing Note</div>
@@ -354,10 +322,6 @@ td.right,th.right{text-align:right}
       <div class="small">Sri Vanjiamman & Sri Rathinamoorthi Tractors · Mulanur</div>
     </div>
   </main>
-
-  <p class="small no-print">
-    Tip: Click “Save to Sheet & Print A4” to store data in Google Sheets and print a single-page A4 invoice.
-  </p>
 </div>
 
 <script>
@@ -372,6 +336,36 @@ function getTodayIST() {
   const now = new Date();
   const istOffset = 5.5 * 60 * 60 * 1000;
   return new Date(now.getTime() + istOffset).toISOString().slice(0, 10);
+}
+
+function formatSerial(num) {
+  const n = Math.max(1, Number(num) || 1);
+  return 'SVR-' + String(n).padStart(3, '0');
+}
+
+function getLocalNextNum() {
+  const n = Number(localStorage.getItem('svr_global_next_no') || '1');
+  return Number.isFinite(n) && n > 0 ? n : 1;
+}
+
+function setLocalNextNum(n) {
+  const current = getLocalNextNum();
+  const updated = Math.max(current, Number(n) || 1);
+  localStorage.setItem('svr_global_next_no', String(updated));
+  return updated;
+}
+
+async function syncNextInvoiceNumber() {
+  let nextNum = getLocalNextNum();
+  document.getElementById('invoiceNo').value = formatSerial(nextNum);
+  try {
+    const res = await fetch(GOOGLE_SHEET_API_URL + "?t=" + Date.now());
+    const data = await res.json();
+    if (data && data.status === "success" && Number(data.nextSerialNumber) > 0) {
+      nextNum = setLocalNextNum(data.nextSerialNumber);
+      document.getElementById('invoiceNo').value = formatSerial(nextNum);
+    }
+  } catch (e) {}
 }
 
 function durationMinutes(start, stop) {
@@ -508,6 +502,24 @@ function numberToWordsIndian(amount) {
   return 'Rupees ' + words(whole) + ' Only' + (paise ? ' and ' + underThousand(paise) + ' Paise' : '');
 }
 
+function resetFieldsForNextSerial(savedNo) {
+  const numMatch = String(savedNo || '').match(/(\d+)/);
+  const usedNum = numMatch ? Number(numMatch[1]) : getLocalNextNum();
+  const nextNum = Math.max(getLocalNextNum(), usedNum + 1);
+  localStorage.setItem('svr_global_next_no', String(nextNum));
+
+  document.querySelectorAll('.sheet input, .sheet textarea').forEach(el => {
+    if (el.id === 'invoiceNo' || el.id === 'invoiceDate') return;
+    if (el.id === 'reducedAmount' || el.id === 'paidAmount') el.value = 0;
+    else el.value = '';
+  });
+  document.getElementById('serviceBody').innerHTML = '';
+  document.getElementById('invoiceNo').value = formatSerial(nextNum);
+  document.getElementById('invoiceDate').value = getTodayIST();
+  addService();
+  calculate();
+}
+
 async function saveAndPrint(shouldPrint) {
   const payload = calculate();
   const statusEl = document.getElementById('syncStatus');
@@ -525,47 +537,40 @@ async function saveAndPrint(shouldPrint) {
       body: JSON.stringify(payload)
     });
 
-    const current = Number((payload.invoiceNo.match(/\d+/) || ['0'])[0]);
-    const next = Math.max(Number(localStorage.getItem('svr_field_next_no') || '1'), current + 1);
-    localStorage.setItem('svr_field_next_no', String(next));
-
     statusEl.textContent = "✅ Saved (" + payload.invoiceNo + ")";
     statusEl.style.color = "#168044";
+
+    if (shouldPrint) {
+      window.print();
+    }
+    resetFieldsForNextSerial(payload.invoiceNo);
   } catch (err) {
     statusEl.textContent = "❌ Sheet Save Failed";
     statusEl.style.color = "#b91c1c";
     alert("Google Sheet-ல் சேமிக்க முடியவில்லை. இன்டர்நெட் இணைப்பைச் சரிபார்க்கவும்.");
   } finally {
     btn.disabled = false;
-    if (shouldPrint) window.print();
   }
 }
 
-function nextInvoiceNo() {
-  const next = Number(localStorage.getItem('svr_field_next_no') || '1');
-  return 'SVR-' + String(Number.isFinite(next) && next > 0 ? next : 1).padStart(3, '0');
-}
-
-function newInvoice() {
-  if (!confirm('Start a new field work invoice? Current entries will be cleared.')) return;
+function clearFormForNext() {
+  if (!confirm('Clear current invoice form?')) return;
   document.querySelectorAll('.sheet input, .sheet textarea').forEach(el => {
     if (el.id === 'invoiceNo' || el.id === 'invoiceDate') return;
     if (el.id === 'reducedAmount' || el.id === 'paidAmount') el.value = 0;
     else el.value = '';
   });
   document.getElementById('serviceBody').innerHTML = '';
-  document.getElementById('invoiceNo').value = nextInvoiceNo();
+  document.getElementById('invoiceNo').value = formatSerial(getLocalNextNum());
   document.getElementById('invoiceDate').value = getTodayIST();
-  document.getElementById('syncStatus').textContent = "Google Sheet: Connected";
-  document.getElementById('syncStatus').style.color = "#0340AB";
   addService();
   calculate();
 }
 
 document.getElementById('invoiceDate').value = getTodayIST();
-document.getElementById('invoiceNo').value = nextInvoiceNo();
 addService();
 calculate();
+syncNextInvoiceNumber();
 </script>
 </body>
 </html>
