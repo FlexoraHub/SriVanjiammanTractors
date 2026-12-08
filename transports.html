@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVR Transports Invoice - Sri Vanjiamman & Sri Rathinamoorthi Tractors</title>
+<style>
+:root{
+  --navy:#0340AB;
+  --navy-dark:#022b75;
+  --gold:#efb52c;
+  --green:#168044;
+  --ink:#182235;
+  --muted:#5c687d;
+  --line:#d5dfec;
+  --bg:#eef2f7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.top-banner{
+  background:linear-gradient(110deg,var(--navy-dark),var(--navy));
+  color:#fff;
+  padding:16px max(4%,calc((100% - 1140px)/2));
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.top-banner h1{margin:0;font-size:20px}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
+.top-banner a{color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.15);padding:8px 12px;border-radius:6px}
+.wrap{max-width:1140px;margin:20px auto;padding:0 14px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar-btns{display:flex;gap:8px;flex-wrap:wrap}
+.status-badge{font-size:12px;font-weight:700;padding:8px 12px;border-radius:8px;background:#fff;border:1px solid var(--line);color:var(--navy)}
+button{border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--navy);color:#fff;font-size:13px}
+button:disabled{opacity:.6;cursor:not-allowed}
+.secondary{background:#e2e8f2;color:#1e2f4d}
+.green{background:var(--green)}
+
+.sheet{background:#fff;border-radius:12px;box-shadow:0 8px 26px rgba(29,53,87,.12);padding:26px}
+.invoicehead{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start;border-bottom:3px solid var(--gold);padding-bottom:14px}
+.business h2{color:var(--navy);font-size:23px;margin:0 0 4px}
+.business .sub{font-weight:700;color:var(--green);font-size:13px;letter-spacing:.6px;margin-bottom:4px}
+.business p{margin:4px 0 0;color:#475569;font-size:12.5px}
+.invtitle{text-align:right}
+.invtitle h2{font-size:26px;letter-spacing:2px;color:var(--navy);margin:0 0 8px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.meta label{margin-top:0}
+
+.section{margin-top:16px}
+.section-title{font-size:12.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--navy);font-weight:800;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{border:1px solid var(--line);border-radius:8px;padding:12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.wide{grid-column:1/-1}
+label{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin:4px 0 3px}
+input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:6px;padding:7px 8px;font:inherit;font-size:13px;color:var(--ink);background:#fff;min-width:0}
+textarea{min-height:42px;resize:vertical}
+
+.bottom-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
+.notes-box{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:12px;color:#475569}
+.notes-box p{margin:0 0 8px;line-height:1.45}
+.amountwords{background:#f6f9fd;border:1px solid var(--line);border-radius:7px;padding:9px 10px;margin-top:8px;font-size:12px}
+
+.summary{border:1px solid var(--line);border-radius:8px;padding:12px}
+.sumrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #edf2f7;font-size:13px}
+.sumrow:last-child{border:0}
+.sumrow strong{white-space:nowrap}
+.sumrow.net{font-size:16px;color:var(--navy);font-weight:800;border-top:1.5px solid var(--navy);margin-top:4px;padding-top:8px}
+.sumrow.balance{font-size:18px;color:var(--green);font-weight:800;border-top:2px solid var(--navy);margin-top:4px;padding-top:8px}
+.inline-input{max-width:140px;text-align:right;font-weight:700}
+
+.footer{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.computer-note{font-size:12px;color:#475569;font-style:italic}
+.small{font-size:11px;color:var(--muted);margin-top:8px}
+
+@media(max-width:780px){.invoicehead,.two,.bottom-grid{grid-template-columns:1fr}.invtitle{text-align:left}}
+@page{size:A4 portrait;margin:7mm}
+@media print{
+  html,body{width:210mm;height:297mm;background:#fff !important;margin:0 !important;padding:0 !important;font-size:10px !important}
+  .top-banner,.toolbar,.no-print{display:none !important}
+  .wrap{max-width:none !important;width:100% !important;margin:0 !important;padding:0 !important}
+  .sheet{box-shadow:none !important;border:none !important;border-radius:0 !important;padding:0 !important;break-inside:avoid}
+  .section{margin-top:8px !important}
+  .panel,.notes-box,.summary{padding:7px 9px !important;border-radius:5px !important;break-inside:avoid}
+  input,textarea,select{border:0 !important;padding:1px 2px !important;font-size:10px !important;background:transparent !important;appearance:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="top-banner">
+  <div><h1>SVR Transports — Bus, Tourist & Travels Invoice</h1></div>
+  <div class="nav-links">
+    <a href="index.html">← Home</a>
+    <a href="field-work.html">SVR Field Works</a>
+    <a href="invoices.html">View All Invoices</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="status-badge" id="syncStatus">Google Sheet: Connected</div>
+    <div class="toolbar-btns">
+      <button class="secondary" onclick="clearFormForNext()">Clear Form</button>
+      <button id="savePrintBtn" class="green" onclick="saveAndPrint(true)">Save to Sheet & Print A4</button>
+      <button class="secondary" onclick="saveAndPrint(false)">Save to Sheet Only</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <div class="invoicehead">
+      <div class="business">
+        <h2>Sri Vanjiamman & Sri Rathinamoorthi Tractors</h2>
+        <div class="sub">SVR TRANSPORTS · BUS, TOURIST & TRAVELS</div>
+        <p>Mulanur, Tamil Nadu</p>
+        <p>Phone: 9688182004 · 9363494147 · 9655422004</p>
+      </div>
+      <div class="invtitle">
+        <h2>INVOICE</h2>
+        <div class="meta">
+          <div>
+            <label>Invoice Number</label>
+            <input id="invoiceNo" value="SVR-001">
+          </div>
+          <div>
+            <label>Invoice Date</label>
+            <input id="invoiceDate" type="date">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section two">
+      <section class="panel">
+        <div class="section-title">Customer Details</div>
+        <div class="fields">
+          <div class="wide">
+            <label>Customer / Party Name</label>
+            <input id="custName" placeholder="Enter customer or group name">
+          </div>
+          <div>
+            <label>Village / Place</label>
+            <input id="custPlace" placeholder="Enter village / town">
+          </div>
+          <div>
+            <label>Phone Number</label>
+            <input id="custPhone" type="tel" placeholder="Mobile number">
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">Transport & Trip Details</div>
+        <div class="fields">
+          <div>
+            <label>Category</label>
+            <select id="vehicleType">
+              <option value="Bus">Bus</option>
+              <option value="Tourist">Tourist</option>
+              <option value="Travels">Travels</option>
+            </select>
+          </div>
+          <div>
+            <label>Vehicle Number / Model</label>
+            <input id="vehicleNo" placeholder="e.g. TN 33 ...">
+          </div>
+          <div>
+            <label>Journey Date</label>
+            <input id="journeyDate" type="date">
+          </div>
+          <div>
+            <label>Driver Details</label>
+            <input id="driverDetails" placeholder="Driver name & phone">
+          </div>
+          <div class="wide">
+            <label>Route / Trip Description</label>
+            <input id="routeDetails" placeholder="Pickup to Drop / Tour package details">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="section bottom-grid">
+      <section class="notes-box">
+        <div class="section-title">Trip Calculation & Billing Note</div>
+        <div class="fields" style="margin-bottom:8px">
+          <div>
+            <label>Days / KM / Trips</label>
+            <input id="daysOrKm" type="number" min="0" step="0.5" value="1" oninput="calculate()">
+          </div>
+          <div>
+            <label>Rate per Day / KM / Trip (₹)</label>
+            <input id="rateAmount" type="number" min="0" step="0.01" value="0" oninput="calculate()">
+          </div>
+        </div>
+        <p>• Total Amount = Days/KM/Trips × Rate.<br>• Net Total = Total Amount − Reduced Amount.<br>• Balance Due = Net Total − Amount Paid.</p>
+        <div class="amountwords">
+          <strong>Amount in Words (Balance Due)</strong>
+          <p id="amountWords" style="margin:5px 0 0;font-weight:700;color:var(--navy)">Rupees Zero Only</p>
+        </div>
+      </section>
+
+      <section class="summary">
+        <div class="section-title">Transport Invoice Summary</div>
+        <div class="sumrow">
+          <span>Total Amount</span>
+          <strong id="totalAmount">₹0.00</strong>
+        </div>
+        <div class="sumrow">
+          <label for="reducedAmount" style="margin:0">Reduced Amount (₹)</label>
+          <input class="inline-input" id="reducedAmount" type="number" min="0" step="0.01" value="0" oninput="calculate()">
+        </div>
+        <div class="sumrow net">
+          <span>Net Total</span>
+          <strong id="netTotal">₹0.00</strong>
+        </div>
+        <div class="sumrow">
+          <label for="paidAmount" style="margin:0">Amount Paid / Advance (₹)</label>
+          <input class="inline-input" id="paidAmount" type="number" min="0" step="0.01" value="0" oninput="calculate()">
+        </div>
+        <div class="sumrow balance">
+          <span>Balance Due</span>
+          <strong id="balanceDue">₹0.00</strong>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer">
+      <div class="computer-note">This is a computer generated invoice.</div>
+      <div class="small">Sri Vanjiamman & Sri Rathinamoorthi Tractors · Mulanur</div>
+    </div>
+  </main>
+</div>
+
+<script>
+const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwHvbrP4aVBteL3RdHZZrnSv__QeYtK-4ubmLZorVfQekjN96dRPjjqgUVzt46OH3SiaA/exec";
+
+const fmt = n => '₹' + (Number(n) || 0).toLocaleString('en-IN', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
+function getTodayIST() {
+  const now = new Date();
+  const istOffset = 5.5 * 60 * 60 * 1000;
+  return new Date(now.getTime() + istOffset).toISOString().slice(0, 10);
+}
+
+function formatSerial(num) {
+  const n = Math.max(1, Number(num) || 1);
+  return 'SVR-' + String(n).padStart(3, '0');
+}
+
+function getLocalNextNum() {
+  const n = Number(localStorage.getItem('svr_global_next_no') || '1');
+  return Number.isFinite(n) && n > 0 ? n : 1;
+}
+
+function setLocalNextNum(n) {
+  const updated = Math.max(getLocalNextNum(), Number(n) || 1);
+  localStorage.setItem('svr_global_next_no', String(updated));
+  return updated;
+}
+
+async function syncNextInvoiceNumber() {
+  let nextNum = getLocalNextNum();
+  document.getElementById('invoiceNo').value = formatSerial(nextNum);
+  try {
+    const res = await fetch(GOOGLE_SHEET_API_URL + "?t=" + Date.now());
+    const data = await res.json();
+    if (data && data.status === "success" && Number(data.nextSerialNumber) > 0) {
+      nextNum = setLocalNextNum(data.nextSerialNumber);
+      document.getElementById('invoiceNo').value = formatSerial(nextNum);
+    }
+  } catch (e) {}
+}
+
+function calculate() {
+  const units = Math.max(0, Number(document.getElementById('daysOrKm').value) || 0);
+  const rate = Math.max(0, Number(document.getElementById('rateAmount').value) || 0);
+  const totalAmount = units * rate;
+  const reduced = Math.max(0, Number(document.getElementById('reducedAmount').value) || 0);
+  const netTotal = Math.max(0, totalAmount - reduced);
+  const paid = Math.max(0, Number(document.getElementById('paidAmount').value) || 0);
+  const balance = Math.max(0, netTotal - paid);
+
+  document.getElementById('totalAmount').textContent = fmt(totalAmount);
+  document.getElementById('netTotal').textContent = fmt(netTotal);
+  document.getElementById('balanceDue').textContent = fmt(balance);
+  document.getElementById('amountWords').textContent = numberToWordsIndian(balance);
+
+  return {
+    section: 'Transports',
+    invoiceNo: document.getElementById('invoiceNo').value.trim(),
+    invoiceDate: document.getElementById('invoiceDate').value,
+    customerName: document.getElementById('custName').value.trim() || '-',
+    customerPlace: document.getElementById('custPlace').value.trim() || '-',
+    customerPhone: document.getElementById('custPhone').value.trim() || '-',
+    vehicleType: document.getElementById('vehicleType').value,
+    vehicleNo: document.getElementById('vehicleNo').value.trim() || '-',
+    driverDetails: document.getElementById('driverDetails').value.trim() || '-',
+    routeDetails: document.getElementById('routeDetails').value.trim() || '-',
+    journeyDate: document.getElementById('journeyDate').value || '-',
+    daysOrKm: units,
+    rateAmount: Number(rate.toFixed(2)),
+    totalAmount: Number(totalAmount.toFixed(2)),
+    reducedAmount: Number(reduced.toFixed(2)),
+    netTotal: Number(netTotal.toFixed(2)),
+    paidAmount: Number(paid.toFixed(2)),
+    balanceDue: Number(balance.toFixed(2))
+  };
+}
+
+function numberToWordsIndian(amount) {
+  const n = Math.round((Number(amount) || 0) * 100) / 100;
+  const whole = Math.floor(n);
+  const paise = Math.round((n - whole) * 100);
+  const ones = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+
+  function underThousand(x) {
+    let out = '';
+    if (x >= 100) {
+      out += ones[Math.floor(x / 100)] + ' Hundred';
+      x %= 100;
+      if (x) out += ' ';
+    }
+    if (x >= 20) {
+      out += tens[Math.floor(x / 10)];
+      x %= 10;
+      if (x) out += ' ' + ones[x];
+    } else if (x > 0) {
+      out += ones[x];
+    }
+    return out;
+  }
+
+  function words(x) {
+    if (x === 0) return 'Zero';
+    const parts = [];
+    const units = [[10000000,'Crore'],[100000,'Lakh'],[1000,'Thousand'],[1,'']];
+    for (const [v, label] of units) {
+      if (x >= v) {
+        const q = Math.floor(x / v);
+        parts.push(underThousand(q) + (label ? ' ' + label : ''));
+        x %= v;
+      }
+    }
+    return parts.join(' ');
+  }
+
+  return 'Rupees ' + words(whole) + ' Only' + (paise ? ' and ' + underThousand(paise) + ' Paise' : '');
+}
+
+function resetFieldsForNextSerial(savedNo) {
+  const numMatch = String(savedNo || '').match(/(\d+)/);
+  const usedNum = numMatch ? Number(numMatch[1]) : getLocalNextNum();
+  const nextNum = Math.max(getLocalNextNum(), usedNum + 1);
+  localStorage.setItem('svr_global_next_no', String(nextNum));
+
+  document.querySelectorAll('.sheet input, .sheet textarea').forEach(el => {
+    if (el.id === 'invoiceNo' || el.id === 'invoiceDate') return;
+    if (el.id === 'daysOrKm') el.value = 1;
+    else if (['rateAmount', 'reducedAmount', 'paidAmount'].includes(el.id)) el.value = 0;
+    else el.value = '';
+  });
+  document.getElementById('invoiceNo').value = formatSerial(nextNum);
+  document.getElementById('invoiceDate').value = getTodayIST();
+  calculate();
+}
+
+async function saveAndPrint(shouldPrint) {
+  const payload = calculate();
+  const statusEl = document.getElementById('syncStatus');
+  const btn = document.getElementById('savePrintBtn');
+
+  btn.disabled = true;
+  statusEl.textContent = "⏳ Saving to Google Sheet...";
+  statusEl.style.color = "#b45309";
+
+  try {
+    await fetch(GOOGLE_SHEET_API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    statusEl.textContent = "✅ Saved (" + payload.invoiceNo + ")";
+    statusEl.style.color = "#168044";
+
+    if (shouldPrint) {
+      window.print();
+    }
+    resetFieldsForNextSerial(payload.invoiceNo);
+  } catch (err) {
+    statusEl.textContent = "❌ Sheet Save Failed";
+    statusEl.style.color = "#b91c1c";
+    alert("Google Sheet-ல் சேமிக்க முடியவில்லை. இன்டர்நெட் இணைப்பைச் சரிபார்க்கவும்.");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function clearFormForNext() {
+  if (!confirm('Clear current transport invoice form?')) return;
+  document.querySelectorAll('.sheet input, .sheet textarea').forEach(el => {
+    if (el.id === 'invoiceNo' || el.id === 'invoiceDate') return;
+    if (el.id === 'daysOrKm') el.value = 1;
+    else if (['rateAmount', 'reducedAmount', 'paidAmount'].includes(el.id)) el.value = 0;
+    else el.value = '';
+  });
+  document.getElementById('invoiceNo').value = formatSerial(getLocalNextNum());
+  document.getElementById('invoiceDate').value = getTodayIST();
+  calculate();
+}
+
+document.getElementById('invoiceDate').value = getTodayIST();
+calculate();
+syncNextInvoiceNumber();
+</script>
+</body>
+</html>
