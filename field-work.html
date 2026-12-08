@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Work Invoice - Sri Vanjiamman & Sri Rathinamoorthi Tractors</title>
+<style>
+:root{
+  --navy:#0340AB;
+  --navy-dark:#022b75;
+  --gold:#efb52c;
+  --green:#168044;
+  --ink:#182235;
+  --muted:#5c687d;
+  --line:#d5dfec;
+  --bg:#eef2f7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.top-banner{
+  background:linear-gradient(110deg,var(--navy-dark),var(--navy));
+  color:#fff;
+  padding:16px max(4%,calc((100% - 1140px)/2));
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.top-banner h1{margin:0;font-size:20px}
+.top-banner a{color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,.15);padding:8px 12px;border-radius:6px}
+.wrap{max-width:1140px;margin:20px auto;padding:0 14px}
+.toolbar{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;flex-wrap:wrap;margin-bottom:14px;
+}
+.toolbar-btns{display:flex;gap:8px;flex-wrap:wrap}
+.status-badge{
+  font-size:12px;font-weight:700;padding:8px 12px;
+  border-radius:8px;background:#fff;border:1px solid var(--line);color:var(--navy);
+}
+button{
+  border:0;border-radius:7px;padding:10px 14px;font-weight:700;
+  cursor:pointer;background:var(--navy);color:#fff;font-size:13px;
+}
+button:hover{opacity:.95}
+button:disabled{opacity:.6;cursor:not-allowed}
+.secondary{background:#e2e8f2;color:#1e2f4d}
+.green{background:var(--green)}
+.danger{background:#fee2e2;color:#a11;padding:6px 10px}
+
+.sheet{
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 8px 26px rgba(29,53,87,.12);
+  padding:26px;
+}
+.invoicehead{
+  display:grid;grid-template-columns:1.3fr 1fr;gap:20px;
+  align-items:start;border-bottom:3px solid var(--gold);padding-bottom:14px;
+}
+.business h2{color:var(--navy);font-size:23px;margin:0 0 4px}
+.business .sub{font-weight:700;color:var(--green);font-size:13px;letter-spacing:.6px;margin-bottom:4px}
+.business p{margin:4px 0 0;color:#475569;font-size:12.5px}
+
+.invtitle{text-align:right}
+.invtitle h2{font-size:26px;letter-spacing:2px;color:var(--navy);margin:0 0 8px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.meta label{margin-top:0}
+
+.section{margin-top:16px}
+.section-title{
+  font-size:12.5px;text-transform:uppercase;letter-spacing:.7px;
+  color:var(--navy);font-weight:800;border-bottom:1px solid var(--line);
+  padding-bottom:6px;margin-bottom:10px;
+}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{border:1px solid var(--line);border-radius:8px;padding:12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.wide{grid-column:1/-1}
+label{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin:4px 0 3px}
+input,textarea,select{
+  width:100%;border:1px solid #cbd5e1;border-radius:6px;
+  padding:7px 8px;font:inherit;font-size:13px;color:var(--ink);background:#fff;min-width:0;
+}
+textarea{min-height:42px;resize:vertical}
+
+.service-table{overflow-x:auto}
+.service-table table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:860px}
+th{background:var(--navy);color:#fff;padding:8px 6px;text-align:left;font-size:12px}
+td{border-bottom:1px solid var(--line);padding:6px 5px;vertical-align:middle}
+td input{padding:6px 6px;font-size:12.5px}
+td.center,th.center{text-align:center}
+td.right,th.right{text-align:right}
+.service-table input[type=time]{min-width:104px}
+.service-table .service-name{min-width:165px}
+.service-table .rate{min-width:95px}
+.service-table .break{min-width:75px}
+.worktime{font-weight:700;color:var(--navy);white-space:nowrap}
+.service-total{font-weight:800;text-align:right;white-space:nowrap}
+.addline{margin-top:8px}
+
+.bottom-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
+.notes-box{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:12px;color:#475569}
+.notes-box p{margin:0 0 8px;line-height:1.45}
+.amountwords{
+  background:#f6f9fd;border:1px solid var(--line);
+  border-radius:7px;padding:9px 10px;margin-top:8px;font-size:12px;
+}
+
+.summary{border:1px solid var(--line);border-radius:8px;padding:12px}
+.sumrow{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:6px 0;border-bottom:1px solid #edf2f7;font-size:13px;
+}
+.sumrow:last-child{border:0}
+.sumrow strong{white-space:nowrap}
+.sumrow.net{font-size:16px;color:var(--navy);font-weight:800;border-top:1.5px solid var(--navy);margin-top:4px;padding-top:8px}
+.sumrow.balance{font-size:18px;color:var(--green);font-weight:800;border-top:2px solid var(--navy);margin-top:4px;padding-top:8px}
+.inline-input{max-width:140px;text-align:right;font-weight:700}
+
+.footer{
+  margin-top:14px;padding-top:10px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.computer-note{font-size:12px;color:#475569;font-style:italic}
+.small{font-size:11px;color:var(--muted);margin-top:8px}
+
+@media(max-width:780px){
+  .invoicehead,.two,.bottom-grid{grid-template-columns:1fr}
+  .invtitle{text-align:left}
+}
+
+/* SINGLE PAGE A4 PRINT RULES - NO OVERLAP */
+@page{
+  size:A4 portrait;
+  margin:7mm;
+}
+@media print{
+  html,body{
+    width:210mm;
+    height:297mm;
+    background:#fff !important;
+    margin:0 !important;
+    padding:0 !important;
+    font-size:10px !important;
+  }
+  .top-banner,.toolbar,.addline,.remove,.no-print{display:none !important}
+  .wrap{
+    max-width:none !important;
+    width:100% !important;
+    margin:0 !important;
+    padding:0 !important;
+  }
+  .sheet{
+    box-shadow:none !important;
+    border:none !important;
+    border-radius:0 !important;
+    padding:0 !important;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+  .invoicehead{gap:10px !important;padding-bottom:8px !important;border-bottom-width:2px !important}
+  .business h2{font-size:16px !important;margin-bottom:2px !important}
+  .business .sub{font-size:10px !important;margin-bottom:2px !important}
+  .business p{font-size:10px !important;margin-top:2px !important}
+  .invtitle h2{font-size:18px !important;margin-bottom:4px !important}
+  .meta{gap:6px !important}
+
+  .section{margin-top:8px !important}
+  .section-title{font-size:10px !important;padding-bottom:3px !important;margin-bottom:6px !important}
+  .two{grid-template-columns:1fr 1fr !important;gap:8px !important}
+  .panel{padding:7px 9px !important;border-radius:5px !important;break-inside:avoid}
+  .fields{gap:4px 8px !important}
+  label{font-size:9px !important;margin:1px 0 1px !important}
+  input,textarea,select{
+    border:0 !important;
+    padding:1px 2px !important;
+    font-size:10px !important;
+    background:transparent !important;
+    appearance:none !important;
+    min-height:0 !important;
+  }
+  textarea{min-height:24px !important;resize:none !important}
+
+  .service-table{overflow:visible !important}
+  .service-table table{min-width:0 !important;width:100% !important;font-size:9.5px !important}
+  th{padding:4px 4px !important;font-size:9px !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  td{padding:3px 4px !important;font-size:9.5px !important}
+  .service-table input{font-size:9.5px !important;padding:1px 2px !important;min-width:0 !important}
+  .service-table input[type=time]{min-width:0 !important;width:62px !important}
+  .service-table .service-name{min-width:0 !important;width:100% !important}
+  .service-table .rate,.service-table .break{min-width:0 !important;width:55px !important}
+
+  .bottom-grid{grid-template-columns:1.1fr 1fr !important;gap:8px !important;margin-top:8px !important}
+  .notes-box,.summary{padding:7px 9px !important;border-radius:5px !important;break-inside:avoid}
+  .notes-box p,.amountwords{font-size:9px !important;padding:5px 7px !important;margin-top:4px !important}
+  .sumrow{padding:3px 0 !important;font-size:10px !important}
+  .sumrow.net{font-size:11.5px !important;padding-top:4px !important}
+  .sumrow.balance{font-size:12.5px !important;padding-top:4px !important}
+  .inline-input{max-width:90px !important;font-size:10px !important}
+
+  .footer{margin-top:8px !important;padding-top:6px !important;break-inside:avoid}
+  .computer-note,.small{font-size:9px !important;margin-top:2px !important}
+}
+</style>
+</head>
+<body>
+
+<div class="top-banner">
+  <div>
+    <h1>Vanjiamman Tractors — Field Work Invoice</h1>
+  </div>
+  <a href="index.html">← Back to Main Menu</a>
+</div>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="status-badge" id="syncStatus">Google Sheet: Connected</div>
+    <div class="toolbar-btns">
+      <button class="secondary" onclick="newInvoice()">New Invoice</button>
+      <button class="green" onclick="addService()">+ Add Service</button>
+      <button id="savePrintBtn" onclick="saveAndPrint(true)">Save to Sheet & Print A4</button>
+      <button class="secondary" onclick="saveAndPrint(false)">Save to Sheet Only</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <!-- HEADER -->
+    <div class="invoicehead">
+      <div class="business">
+        <h2>Sri Vanjiamman & Sri Rathinamoorthi Tractors</h2>
+        <div class="sub">SRI RATHINAMOORTHI TRACTORS · FIELD WORK</div>
+        <p>Mulanur, Tamil Nadu</p>
+        <p>Phone: 9688182004 · 9363494147 · 9655422004</p>
+      </div>
+      <div class="invtitle">
+        <h2>INVOICE</h2>
+        <div class="meta">
+          <div>
+            <label>Invoice Number</label>
+            <input id="invoiceNo" value="SVR-001">
+          </div>
+          <div>
+            <label>Invoice Date</label>
+            <input id="invoiceDate" type="date">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOMER & FIELD WORK DETAILS -->
+    <div class="section two">
+      <section class="panel">
+        <div class="section-title">Customer Details</div>
+        <div class="fields">
+          <div class="wide">
+            <label>Customer Name</label>
+            <input id="custName" placeholder="Enter customer name">
+          </div>
+          <div>
+            <label>Village / Place</label>
+            <input id="custPlace" placeholder="Enter village / town name">
+          </div>
+          <div>
+            <label>Customer Phone Number</label>
+            <input id="custPhone" type="tel" placeholder="Enter mobile number">
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">Field Work Details</div>
+        <div class="fields">
+          <div>
+            <label>Tractor Name</label>
+            <input id="tractorName" placeholder="e.g. Mahindra / Swaraj">
+          </div>
+          <div>
+            <label>Tractor Details</label>
+            <input id="tractorDetails" placeholder="Model / Reg. No.">
+          </div>
+          <div class="wide">
+            <label>Driver Details</label>
+            <input id="driverDetails" placeholder="Driver name & phone">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- DESCRIPTION OF SERVICE -->
+    <div class="section">
+      <div class="section-title">Description of Service (Field Work)</div>
+      <div class="service-table">
+        <table id="serviceTable">
+          <thead>
+            <tr>
+              <th style="width:42px" class="center">S.No</th>
+              <th>Service Description (Manual)</th>
+              <th class="center">Start Time</th>
+              <th class="center">Stop Time</th>
+              <th class="center">Break (Min)</th>
+              <th class="center">Working Time</th>
+              <th class="right">Rate / Hr (₹)</th>
+              <th class="right">Amount (₹)</th>
+              <th class="no-print" style="width:36px"></th>
+            </tr>
+          </thead>
+          <tbody id="serviceBody"></tbody>
+        </table>
+      </div>
+      <button class="green addline" onclick="addService()">+ Add Service / Tractor Work</button>
+    </div>
+
+    <!-- SUMMARY & NOTES -->
+    <div class="section bottom-grid">
+      <section class="notes-box">
+        <div class="section-title">Calculation & Billing Note</div>
+        <p>
+          • Working Time = (Stop Time − Start Time) − Break (Minutes).<br>
+          • Rate per hour is entered manually for each work item.<br>
+          • Net Total = Total Amount − Reduced Amount.<br>
+          • Balance Due = Net Total − Amount Paid.
+        </p>
+        <div class="amountwords">
+          <strong>Amount in Words (Balance Due)</strong>
+          <p id="amountWords" style="margin:5px 0 0;font-weight:700;color:var(--navy)">Rupees Zero Only</p>
+        </div>
+      </section>
+
+      <section class="summary">
+        <div class="section-title">Invoice Amount Summary</div>
+        <div class="sumrow">
+          <span>Total Amount</span>
+          <strong id="totalAmount">₹0.00</strong>
+        </div>
+        <div class="sumrow">
+          <label for="reducedAmount" style="margin:0">Reduced Amount (₹)</label>
+          <input class="inline-input" id="reducedAmount" type="number" min="0" step="0.01" value="0" oninput="calculate()">
+        </div>
+        <div class="sumrow net">
+          <span>Net Total</span>
+          <strong id="netTotal">₹0.00</strong>
+        </div>
+        <div class="sumrow">
+          <label for="paidAmount" style="margin:0">Amount Paid / Received (₹)</label>
+          <input class="inline-input" id="paidAmount" type="number" min="0" step="0.01" value="0" oninput="calculate()">
+        </div>
+        <div class="sumrow balance">
+          <span>Balance Due</span>
+          <strong id="balanceDue">₹0.00</strong>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer">
+      <div class="computer-note">This is a computer generated invoice.</div>
+      <div class="small">Sri Vanjiamman & Sri Rathinamoorthi Tractors · Mulanur</div>
+    </div>
+  </main>
+
+  <p class="small no-print">
+    Tip: Click “Save to Sheet & Print A4” to store data in Google Sheets and print a single-page A4 invoice.
+  </p>
+</div>
+
+<script>
+const GOOGLE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwHvbrP4aVBteL3RdHZZrnSv__QeYtK-4ubmLZorVfQekjN96dRPjjqgUVzt46OH3SiaA/exec";
+
+const fmt = n => '₹' + (Number(n) || 0).toLocaleString('en-IN', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
+function getTodayIST() {
+  const now = new Date();
+  const istOffset = 5.5 * 60 * 60 * 1000;
+  return new Date(now.getTime() + istOffset).toISOString().slice(0, 10);
+}
+
+function durationMinutes(start, stop) {
+  if (!start || !stop) return 0;
+  const [sh, sm] = start.split(':').map(Number);
+  const [eh, em] = stop.split(':').map(Number);
+  if ([sh, sm, eh, em].some(Number.isNaN)) return 0;
+  let a = sh * 60 + sm;
+  let b = eh * 60 + em;
+  if (b < a) b += 1440;
+  return b - a;
+}
+
+function addService(defaultDesc = '') {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="center sno"></td>
+    <td><input class="service-name" value="${defaultDesc}" placeholder="e.g. Cutter / Rotavator" oninput="calculate()"></td>
+    <td><input type="time" class="start" onchange="calculate()"></td>
+    <td><input type="time" class="stop" onchange="calculate()"></td>
+    <td><input type="number" class="break" min="0" step="1" value="0" oninput="calculate()"></td>
+    <td class="center worktime">0 hr 00 min</td>
+    <td><input type="number" class="rate" min="0" step="0.01" value="" placeholder="Rate/hr" oninput="calculate()"></td>
+    <td class="right service-total">₹0.00</td>
+    <td class="no-print"><button class="danger remove" onclick="this.closest('tr').remove();calculate()">×</button></td>
+  `;
+  document.getElementById('serviceBody').appendChild(tr);
+  calculate();
+}
+
+function calculate() {
+  let totalAmount = 0;
+  let totalMins = 0;
+  const services = [];
+
+  [...document.querySelectorAll('#serviceBody tr')].forEach((tr, idx) => {
+    tr.querySelector('.sno').textContent = idx + 1;
+    const desc = tr.querySelector('.service-name').value.trim();
+    const start = tr.querySelector('.start').value;
+    const stop = tr.querySelector('.stop').value;
+    const brk = Math.max(0, Number(tr.querySelector('.break').value) || 0);
+    const mins = Math.max(0, durationMinutes(start, stop) - brk);
+    const hours = mins / 60;
+    const rate = Math.max(0, Number(tr.querySelector('.rate').value) || 0);
+    const amount = hours * rate;
+    const workText = Math.floor(mins / 60) + ' hr ' + String(mins % 60).padStart(2, '0') + ' min';
+
+    tr.querySelector('.worktime').textContent = workText;
+    tr.querySelector('.service-total').textContent = fmt(amount);
+
+    totalAmount += amount;
+    totalMins += mins;
+
+    services.push({
+      sno: idx + 1,
+      description: desc || 'Field Work',
+      startTime: start || '-',
+      stopTime: stop || '-',
+      breakMin: brk,
+      workingTime: workText,
+      rate: Number(rate.toFixed(2)),
+      amount: Number(amount.toFixed(2))
+    });
+  });
+
+  const reduced = Math.max(0, Number(document.getElementById('reducedAmount').value) || 0);
+  const netTotal = Math.max(0, totalAmount - reduced);
+  const paid = Math.max(0, Number(document.getElementById('paidAmount').value) || 0);
+  const balance = Math.max(0, netTotal - paid);
+
+  document.getElementById('totalAmount').textContent = fmt(totalAmount);
+  document.getElementById('netTotal').textContent = fmt(netTotal);
+  document.getElementById('balanceDue').textContent = fmt(balance);
+  document.getElementById('amountWords').textContent = numberToWordsIndian(balance);
+
+  return {
+    section: 'Field_Work',
+    invoiceNo: document.getElementById('invoiceNo').value.trim(),
+    invoiceDate: document.getElementById('invoiceDate').value,
+    customerName: document.getElementById('custName').value.trim() || '-',
+    customerPlace: document.getElementById('custPlace').value.trim() || '-',
+    customerPhone: document.getElementById('custPhone').value.trim() || '-',
+    tractorName: document.getElementById('tractorName').value.trim() || '-',
+    tractorDetails: document.getElementById('tractorDetails').value.trim() || '-',
+    driverDetails: document.getElementById('driverDetails').value.trim() || '-',
+    totalWorkingTime: Math.floor(totalMins / 60) + ' hr ' + String(totalMins % 60).padStart(2, '0') + ' min',
+    totalAmount: Number(totalAmount.toFixed(2)),
+    reducedAmount: Number(reduced.toFixed(2)),
+    netTotal: Number(netTotal.toFixed(2)),
+    paidAmount: Number(paid.toFixed(2)),
+    balanceDue: Number(balance.toFixed(2)),
+    services
+  };
+}
+
+function numberToWordsIndian(amount) {
+  const n = Math.round((Number(amount) || 0) * 100) / 100;
+  const whole = Math.floor(n);
+  const paise = Math.round((n - whole) * 100);
+  const ones = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+
+  function underThousand(x) {
+    let out = '';
+    if (x >= 100) {
+      out += ones[Math.floor(x / 100)] + ' Hundred';
+      x %= 100;
+      if (x) out += ' ';
+    }
+    if (x >= 20) {
+      out += tens[Math.floor(x / 10)];
+      x %= 10;
+      if (x) out += ' ' + ones[x];
+    } else if (x > 0) {
+      out += ones[x];
+    }
+    return out;
+  }
+
+  function words(x) {
+    if (x === 0) return 'Zero';
+    const parts = [];
+    const units = [[10000000,'Crore'],[100000,'Lakh'],[1000,'Thousand'],[1,'']];
+    for (const [v, label] of units) {
+      if (x >= v) {
+        const q = Math.floor(x / v);
+        parts.push(underThousand(q) + (label ? ' ' + label : ''));
+        x %= v;
+      }
+    }
+    return parts.join(' ');
+  }
+
+  return 'Rupees ' + words(whole) + ' Only' + (paise ? ' and ' + underThousand(paise) + ' Paise' : '');
+}
+
+async function saveAndPrint(shouldPrint) {
+  const payload = calculate();
+  const statusEl = document.getElementById('syncStatus');
+  const btn = document.getElementById('savePrintBtn');
+
+  btn.disabled = true;
+  statusEl.textContent = "⏳ Saving to Google Sheet...";
+  statusEl.style.color = "#b45309";
+
+  try {
+    await fetch(GOOGLE_SHEET_API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    const current = Number((payload.invoiceNo.match(/\d+/) || ['0'])[0]);
+    const next = Math.max(Number(localStorage.getItem('svr_field_next_no') || '1'), current + 1);
+    localStorage.setItem('svr_field_next_no', String(next));
+
+    statusEl.textContent = "✅ Saved (" + payload.invoiceNo + ")";
+    statusEl.style.color = "#168044";
+  } catch (err) {
+    statusEl.textContent = "❌ Sheet Save Failed";
+    statusEl.style.color = "#b91c1c";
+    alert("Google Sheet-ல் சேமிக்க முடியவில்லை. இன்டர்நெட் இணைப்பைச் சரிபார்க்கவும்.");
+  } finally {
+    btn.disabled = false;
+    if (shouldPrint) window.print();
+  }
+}
+
+function nextInvoiceNo() {
+  const next = Number(localStorage.getItem('svr_field_next_no') || '1');
+  return 'SVR-' + String(Number.isFinite(next) && next > 0 ? next : 1).padStart(3, '0');
+}
+
+function newInvoice() {
+  if (!confirm('Start a new field work invoice? Current entries will be cleared.')) return;
+  document.querySelectorAll('.sheet input, .sheet textarea').forEach(el => {
+    if (el.id === 'invoiceNo' || el.id === 'invoiceDate') return;
+    if (el.id === 'reducedAmount' || el.id === 'paidAmount') el.value = 0;
+    else el.value = '';
+  });
+  document.getElementById('serviceBody').innerHTML = '';
+  document.getElementById('invoiceNo').value = nextInvoiceNo();
+  document.getElementById('invoiceDate').value = getTodayIST();
+  document.getElementById('syncStatus').textContent = "Google Sheet: Connected";
+  document.getElementById('syncStatus').style.color = "#0340AB";
+  addService();
+  calculate();
+}
+
+document.getElementById('invoiceDate').value = getTodayIST();
+document.getElementById('invoiceNo').value = nextInvoiceNo();
+addService();
+calculate();
+</script>
+</body>
+</html>
